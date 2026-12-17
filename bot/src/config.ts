@@ -23,6 +23,8 @@ const envSchema = z.object({
   POLYMARKET_API_KEY: requiredUnlessReadOnly('POLYMARKET_API_KEY is required'),
   POLYMARKET_SECRET: requiredUnlessReadOnly('POLYMARKET_SECRET is required'),
   POLYMARKET_PASSPHRASE: requiredUnlessReadOnly('POLYMARKET_PASSPHRASE is required'),
+  POLYMARKET_BUILDER_CODE: z.string().optional(),
+  POLY_BUILDER_CODE: z.string().optional(),
   POLYMARKET_PRIVATE_KEY: requiredUnlessReadOnly('POLYMARKET_PRIVATE_KEY is required'),
   SX_PRIVATE_KEY: requiredUnlessReadOnly('SX_PRIVATE_KEY is required'),
   POLYGON_RPC_URL: z.string().url().default('https://polygon-rpc.com'),

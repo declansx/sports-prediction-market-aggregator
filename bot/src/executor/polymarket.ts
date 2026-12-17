@@ -3,6 +3,7 @@ import { createWalletClient, http } from 'viem';
 import { privateKeyToAccount } from 'viem/accounts';
 import { polygon } from 'viem/chains';
 import { config } from '../config';
+import { parseOptionalBuilderConfig } from './builderConfig';
 
 let _client: ClobClient | null = null;
 
@@ -24,6 +25,10 @@ async function getClient(): Promise<ClobClient> {
     transport: http(),
   });
 
+  const builderConfig = parseOptionalBuilderConfig(
+    config.POLYMARKET_BUILDER_CODE || config.POLY_BUILDER_CODE,
+  );
+
   _client = new ClobClient({
     host: config.POLYMARKET_API_URL,
     chain: Chain.POLYGON,
@@ -35,6 +40,7 @@ async function getClient(): Promise<ClobClient> {
     },
     signatureType: SignatureTypeV2.POLY_GNOSIS_SAFE,
     funderAddress: POLYMARKET_FUNDER_ADDRESS,
+    ...(builderConfig ? { builderConfig } : {}),
   });
 
   return _client;
